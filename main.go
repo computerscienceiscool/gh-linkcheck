@@ -52,14 +52,14 @@ func main() {
 	brokenLinks := []string{}
 	for i, link := range links {
 		fmt.Printf("[%d/%d] Checking: %s\n", i+1, len(links), link.URL)
-		
+
 		status, err := checkLink(link.URL)
 		if err != nil || isBroken(status) {
 			statusCode := status
 			if err != nil {
 				statusCode = 0
 			}
-			
+
 			entry := fmt.Sprintf("%s (%d) - \"%s\"", link.URL, statusCode, link.Text)
 			brokenLinks = append(brokenLinks, entry)
 			fmt.Printf("  ❌ BROKEN: %s (status: %d)\n", link.URL, statusCode)
@@ -122,12 +122,12 @@ func extractLinks(content string) []Link {
 		if len(match) == 3 {
 			text := match[1]
 			url := strings.TrimSpace(match[2])
-			
+
 			// Skip anchors and mailto links
 			if strings.HasPrefix(url, "#") || strings.HasPrefix(url, "mailto:") {
 				continue
 			}
-			
+
 			// Only check http/https links
 			if strings.HasPrefix(url, "http://") || strings.HasPrefix(url, "https://") {
 				// Don't deduplicate - check each occurrence
@@ -142,7 +142,7 @@ func extractLinks(content string) []Link {
 	for _, match := range plainMatches {
 		if len(match) >= 2 {
 			url := strings.TrimSpace(match[1])
-			
+
 			// Check if this URL is already captured as a markdown link
 			if !seen[url] {
 				links = append(links, Link{URL: url, Text: url})
@@ -161,12 +161,12 @@ func extractLinks(content string) []Link {
 			if text == "" {
 				text = url
 			}
-			
+
 			// Skip anchors and mailto links
 			if strings.HasPrefix(url, "#") || strings.HasPrefix(url, "mailto:") {
 				continue
 			}
-			
+
 			// Only check http/https links
 			if strings.HasPrefix(url, "http://") || strings.HasPrefix(url, "https://") {
 				links = append(links, Link{URL: url, Text: text})
@@ -231,21 +231,14 @@ func writeResults(filename string, brokenLinks []string) error {
 	defer f.Close()
 
 	// Write each broken link with 2 blank lines between entries
-	for i, link := range brokenLinks {
+	for _, link := range brokenLinks {
 		_, err := f.WriteString(link + "\n")
 		if err != nil {
 			return fmt.Errorf("failed to write to output file: %w", err)
 		}
-		
-		// Add 2 blank lines between entries (but not after the last one)
-		if i < len(brokenLinks)-1 {
-			_, err = f.WriteString("\n\n")
-			if err != nil {
-				return fmt.Errorf("failed to write to output file: %w", err)
-			}
-		}
+
 	}
-	
+
 	// Add final newline
 	_, err = f.WriteString("\n")
 	if err != nil {
