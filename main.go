@@ -1,6 +1,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"io"
 	"net/http"
@@ -12,9 +13,9 @@ import (
 )
 
 const (
-	defaultTimeout = 10 * time.Second
+	defaultTimeout = 30 * time.Second
 	defaultOutput  = "output/check_links.md"
-	rateLimitDelay = 500 * time.Millisecond
+	rateLimitDelay = 2 * time.Second
 )
 
 type Link struct {
@@ -22,18 +23,42 @@ type Link struct {
 	Text string
 }
 
+type LinkResult struct {
+	URL          string
+	Text         string
+	StatusCode   int
+	IsRedirect   bool
+	RedirectURL  string
+	IsBroken     bool
+	Error        error
+}
+
+var (
+	skipImages = flag.Bool("skip-images", false, "Skip checking image files (.png, .jpg, .jpeg, .gif, .svg, .webp)")
+	skip403    = flag.Bool("skip-403", false, "Don't report 403 Forbidden errors in output file")
+)
+
 func main() {
-	if len(os.Args) < 2 {
-		fmt.Println("Usage: gh-linkcheck <github-raw-url> [output-file]")
-		fmt.Println("Example: gh-linkcheck https://raw.githubusercontent.com/user/repo/main/README.md")
-		fmt.Println("         gh-linkcheck https://raw.githubusercontent.com/user/repo/main/README.md output/custom.md")
+	flag.Parse()
+	args := flag.Args()
+
+	if len(args) < 1 {
+		fmt.Println("Usage: gh-linkcheck [flags] <github-raw-url> [output-file]")
+		fmt.Println("\nFlags:")
+		fmt.Println("  -skip-images    Skip checking image files (.png, .jpg, .jpeg, .gif, .svg, .webp)")
+		fmt.Println("  -skip-403       Don't report 403 Forbidden errors in output")
+		fmt.Println("\nExamples:")
+		fmt.Println("  gh-linkcheck https://raw.githubusercontent.com/user/repo/main/README.md")
+		fmt.Println("  gh-linkcheck -skip-images https://raw.githubusercontent.com/user/repo/main/README.md")
+		fmt.Println("  gh-linkcheck -skip-403 https://raw.githubusercontent.com/user/repo/main/README.md")
+		fmt.Println("  gh-linkcheck -skip-images -skip-403 https://raw.githubusercontent.com/user/repo/main/README.md")
 		os.Exit(1)
 	}
 
-	readmeURL := os.Args[1]
+	readmeURL := args[0]
 	outputFile := defaultOutput
-	if len(os.Args) > 2 {
-		outputFile = os.Args[2]
+	if len(args) > 1 {
+		outputFile = args[1]
 	}
 
 	// Fetch README content
@@ -45,26 +70,47 @@ func main() {
 	}
 
 	// Extract all links
-	links := extractLinks(content)
-	fmt.Printf("Found %d links to check\n", len(links))
+	allLinks := extractLinks(content)
+	
+	// Filter out image links if flag is set
+	links := []Link{}
+	skippedImages := 0
+	for _, link := range allLinks {
+		if *skipImages && isImageURL(link.URL) {
+			skippedImages++
+			continue
+		}
+		links = append(links, link)
+	}
+	
+	fmt.Printf("Found %d links to check", len(links))
+	if *skipImages && skippedImages > 0 {
+		fmt.Printf(" (%d image links skipped)", skippedImages)
+	}
+	fmt.Println()
 
 	// Check each link
 	brokenLinks := []string{}
+	redirectLinks := []string{}
+	
 	for i, link := range links {
 		fmt.Printf("[%d/%d] Checking: %s\n", i+1, len(links), link.URL)
 
-		status, err := checkLink(link.URL)
-		if err != nil || isBroken(status) {
-			statusCode := status
-			if err != nil {
-				statusCode = 0
-			}
-
-			entry := fmt.Sprintf("%s (%d) - \"%s\"", link.URL, statusCode, link.Text)
+		result := checkLink(link.URL, link.Text)
+		
+		// Skip 403s in output if flag is set
+		if *skip403 && result.StatusCode == 403 {
+			fmt.Printf("  ⚠️  FORBIDDEN (403): %s (skipped from report)\n", result.URL)
+		} else if result.IsBroken {
+			entry := fmt.Sprintf("%s (%d) - \"%s\"", result.URL, result.StatusCode, result.Text)
 			brokenLinks = append(brokenLinks, entry)
-			fmt.Printf("  ❌ BROKEN: %s (status: %d)\n", link.URL, statusCode)
+			fmt.Printf("  ❌ BROKEN: %s (status: %d)\n", result.URL, result.StatusCode)
+		} else if result.IsRedirect {
+			entry := fmt.Sprintf("%s (%d) - \"%s\" → %s", result.URL, result.StatusCode, result.Text, result.RedirectURL)
+			redirectLinks = append(redirectLinks, entry)
+			fmt.Printf("  ⚠️  REDIRECT: %s → %s\n", result.URL, result.RedirectURL)
 		} else {
-			fmt.Printf("  ✓ OK: %s\n", link.URL)
+			fmt.Printf("  ✓ OK: %s\n", result.URL)
 		}
 
 		// Rate limiting
@@ -74,16 +120,37 @@ func main() {
 	}
 
 	// Write results to file
-	if len(brokenLinks) > 0 {
-		err := writeResults(outputFile, brokenLinks)
+	hasIssues := len(brokenLinks) > 0 || len(redirectLinks) > 0
+	
+	if hasIssues {
+		err := writeResults(outputFile, brokenLinks, redirectLinks)
 		if err != nil {
 			fmt.Printf("Error writing results: %v\n", err)
 			os.Exit(1)
 		}
-		fmt.Printf("\n✓ Found %d broken links. Results appended to: %s\n", len(brokenLinks), outputFile)
+		
+		if len(brokenLinks) > 0 {
+			fmt.Printf("\n❌ Found %d broken links.\n", len(brokenLinks))
+		}
+		if len(redirectLinks) > 0 {
+			fmt.Printf("⚠️  Found %d redirected links (working but should be updated).\n", len(redirectLinks))
+		}
+		fmt.Printf("Results appended to: %s\n", outputFile)
 	} else {
-		fmt.Println("\n✓ No broken links found!")
+		fmt.Println("\n✓ No broken links or redirects found!")
 	}
+}
+
+// isImageURL checks if a URL points to an image file
+func isImageURL(url string) bool {
+	imageExtensions := []string{".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".bmp", ".ico"}
+	urlLower := strings.ToLower(url)
+	for _, ext := range imageExtensions {
+		if strings.HasSuffix(urlLower, ext) {
+			return true
+		}
+	}
+	return false
 }
 
 // fetchContent retrieves the content from a URL
@@ -177,8 +244,13 @@ func extractLinks(content string) []Link {
 	return links
 }
 
-// checkLink verifies if a URL is accessible
-func checkLink(url string) (int, error) {
+// checkLink verifies if a URL is accessible and detects redirects
+func checkLink(url string, text string) LinkResult {
+	result := LinkResult{
+		URL:  url,
+		Text: text,
+	}
+
 	client := &http.Client{
 		Timeout: defaultTimeout,
 		CheckRedirect: func(req *http.Request, via []*http.Request) error {
@@ -192,11 +264,26 @@ func checkLink(url string) (int, error) {
 
 	resp, err := client.Get(url)
 	if err != nil {
-		return 0, err
+		result.Error = err
+		result.IsBroken = true
+		result.StatusCode = 0
+		return result
 	}
 	defer resp.Body.Close()
 
-	return resp.StatusCode, nil
+	result.StatusCode = resp.StatusCode
+
+	// Check if we were redirected
+	finalURL := resp.Request.URL.String()
+	if finalURL != url {
+		result.IsRedirect = true
+		result.RedirectURL = finalURL
+	}
+
+	// Check if the link is broken
+	result.IsBroken = isBroken(result.StatusCode)
+
+	return result
 }
 
 // isBroken determines if a status code indicates a broken link
@@ -215,8 +302,8 @@ func isBroken(statusCode int) bool {
 	return brokenCodes[statusCode]
 }
 
-// writeResults appends broken links to the output file
-func writeResults(filename string, brokenLinks []string) error {
+// writeResults appends broken links and redirects to the output file
+func writeResults(filename string, brokenLinks []string, redirectLinks []string) error {
 	// Create output directory if it doesn't exist
 	dir := filepath.Dir(filename)
 	if err := os.MkdirAll(dir, 0755); err != nil {
@@ -230,19 +317,42 @@ func writeResults(filename string, brokenLinks []string) error {
 	}
 	defer f.Close()
 
-	// Write each broken link with 2 blank lines between entries
-	for _, link := range brokenLinks {
-		_, err := f.WriteString(link + "\n")
+	// Write broken links section
+	if len(brokenLinks) > 0 {
+		_, err = f.WriteString("## Broken Links\n")
 		if err != nil {
 			return fmt.Errorf("failed to write to output file: %w", err)
 		}
 
+		for _, link := range brokenLinks {
+			_, err := f.WriteString(link + "\n")
+			if err != nil {
+				return fmt.Errorf("failed to write to output file: %w", err)
+			}
+		}
+		_, err = f.WriteString("\n")
+		if err != nil {
+			return fmt.Errorf("failed to write to output file: %w", err)
+		}
 	}
 
-	// Add final newline
-	_, err = f.WriteString("\n")
-	if err != nil {
-		return fmt.Errorf("failed to write to output file: %w", err)
+	// Write redirect links section
+	if len(redirectLinks) > 0 {
+		_, err = f.WriteString("## Redirected Links (Update Recommended)\n")
+		if err != nil {
+			return fmt.Errorf("failed to write to output file: %w", err)
+		}
+
+		for _, link := range redirectLinks {
+			_, err := f.WriteString(link + "\n")
+			if err != nil {
+				return fmt.Errorf("failed to write to output file: %w", err)
+			}
+		}
+		_, err = f.WriteString("\n")
+		if err != nil {
+			return fmt.Errorf("failed to write to output file: %w", err)
+		}
 	}
 
 	return nil
