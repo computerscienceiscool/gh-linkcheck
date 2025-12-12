@@ -24,13 +24,13 @@ type Link struct {
 }
 
 type LinkResult struct {
-	URL          string
-	Text         string
-	StatusCode   int
-	IsRedirect   bool
-	RedirectURL  string
-	IsBroken     bool
-	Error        error
+	URL         string
+	Text        string
+	StatusCode  int
+	IsRedirect  bool
+	RedirectURL string
+	IsBroken    bool
+	Error       error
 }
 
 var (
@@ -61,6 +61,13 @@ func main() {
 		outputFile = args[1]
 	}
 
+	// Convert GitHub blob URL to raw URL if needed
+	originalURL := readmeURL
+	readmeURL = convertGitHubURL(readmeURL)
+	if readmeURL != originalURL {
+		fmt.Printf("Converted GitHub URL to raw URL: %s\n", readmeURL)
+	}
+
 	// Fetch README content
 	fmt.Printf("Fetching README from: %s\n", readmeURL)
 	content, err := fetchContent(readmeURL)
@@ -71,7 +78,7 @@ func main() {
 
 	// Extract all links
 	allLinks := extractLinks(content)
-	
+
 	// Filter out image links if flag is set
 	links := []Link{}
 	skippedImages := 0
@@ -82,7 +89,7 @@ func main() {
 		}
 		links = append(links, link)
 	}
-	
+
 	fmt.Printf("Found %d links to check", len(links))
 	if *skipImages && skippedImages > 0 {
 		fmt.Printf(" (%d image links skipped)", skippedImages)
@@ -92,12 +99,12 @@ func main() {
 	// Check each link
 	brokenLinks := []string{}
 	redirectLinks := []string{}
-	
+
 	for i, link := range links {
 		fmt.Printf("[%d/%d] Checking: %s\n", i+1, len(links), link.URL)
 
 		result := checkLink(link.URL, link.Text)
-		
+
 		// Skip 403s in output if flag is set
 		if *skip403 && result.StatusCode == 403 {
 			fmt.Printf("  ⚠️  FORBIDDEN (403): %s (skipped from report)\n", result.URL)
@@ -121,14 +128,14 @@ func main() {
 
 	// Write results to file
 	hasIssues := len(brokenLinks) > 0 || len(redirectLinks) > 0
-	
+
 	if hasIssues {
 		err := writeResults(outputFile, brokenLinks, redirectLinks)
 		if err != nil {
 			fmt.Printf("Error writing results: %v\n", err)
 			os.Exit(1)
 		}
-		
+
 		if len(brokenLinks) > 0 {
 			fmt.Printf("\n❌ Found %d broken links.\n", len(brokenLinks))
 		}
@@ -151,6 +158,20 @@ func isImageURL(url string) bool {
 		}
 	}
 	return false
+}
+
+// convertGitHubURL converts GitHub blob URLs to raw URLs
+func convertGitHubURL(url string) string {
+	// Check if it's a GitHub blob URL
+	// Pattern: https://github.com/user/repo/blob/branch/path
+	if strings.Contains(url, "github.com") && strings.Contains(url, "/blob/") {
+		// Replace github.com with raw.githubusercontent.com
+		// Remove /blob/
+		converted := strings.Replace(url, "github.com", "raw.githubusercontent.com", 1)
+		converted = strings.Replace(converted, "/blob/", "/", 1)
+		return converted
+	}
+	return url
 }
 
 // fetchContent retrieves the content from a URL
