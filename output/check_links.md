@@ -302,3 +302,47 @@ https://twitter.com/unamashana/status/1733088066053583197 (200) - "Hana Mohan" �
 https://twitter.com/golangch/status/1752175499701264532 (200) - "Golang News & Libs & Jobs shared on Twitter/X" → https://x.com/golangch/status/1752175499701264532
 https://star-history.com/#danielgtaylor/huma&Date" (200) - "https://star-history.com/#danielgtaylor/huma&Date"" → https://www.star-history.com/
 
+## Broken Links
+https://ipfscluster.io/cluster/png/IPFS_Cluster_color_no_text.png" (404) - "https://ipfscluster.io/cluster/png/IPFS_Cluster_color_no_text.png""
+
+## Redirected Links (Update Recommended)
+https://goreportcard.com/badge/github.com/ipfs-cluster/ipfs-cluster (200) - "![Go Report Card" → https://img.shields.io/badge/go%20report-A+-brightgreen.svg?style=flat
+https://ipfscluster.io/download (200) - "https://ipfscluster.io/download" → https://ipfscluster.io/download/
+
+## Broken Links
+http://localhost:8080 (0) - "http://localhost:8080"
+http://localhost:3000 (0) - "http://localhost:3000"
+http://localhost:8080 (0) - "http://localhost:8080"
+http://localhost:3000 (0) - "http://localhost:3000"
+http://localhost:8080`. (0) - "http://localhost:8080`."
+
+## Redirected Links (Update Recommended)
+https://docs.openwebui.com/enterprise (200) - "Enterprise Plan" → https://docs.openwebui.com/enterprise/
+https://docs.openwebui.com/enterprise (200) - "Speak with Our Sales Team Today!" → https://docs.openwebui.com/enterprise/
+https://docs.openwebui.com/features (200) - "Open WebUI documentation" → https://docs.openwebui.com/features/
+https://discord.gg/5rJgQTnV4s (200) - "Discord community" → https://discord.com/invite/5rJgQTnV4s
+https://docs.openwebui.com/getting-started/advanced-topics/development (200) - "Local Development Guide" → https://docs.openwebui.com/getting-started/advanced-topics/development/
+https://discord.gg/5rJgQTnV4s (200) - "Open WebUI Discord" → https://discord.com/invite/5rJgQTnV4s
+https://docs.openwebui.com/getting-started/updating (200) - "Open WebUI Documentation" → https://docs.openwebui.com/getting-started/updating/
+https://discord.gg/5rJgQTnV4s (200) - "Open WebUI Discord community" → https://discord.com/invite/5rJgQTnV4s
+https://star-history.com/#open-webui/open-webui&Date" (200) - "https://star-history.com/#open-webui/open-webui&Date"" → https://www.star-history.com/
+
+## Broken Links
+https://ipfscluster.io/cluster/png/IPFS_Cluster_color_no_text.png" (404) - "https://ipfscluster.io/cluster/png/IPFS_Cluster_color_no_text.png""
+
+## Redirected Links (Update Recommended)
+https://goreportcard.com/badge/github.com/ipfs-cluster/ipfs-cluster (200) - "![Go Report Card" → https://img.shields.io/badge/go%20report-A+-brightgreen.svg?style=flat
+https://ipfscluster.io/download (200) - "https://ipfscluster.io/download" → https://ipfscluster.io/download/
+
+## Broken Links
+https://freecad.org" (0) - "https://freecad.org""
+https://www.digitalocean.com/" (404) - "https://www.digitalocean.com/""
+https://opensource.nyc3.cdn.digitaloceanspaces.com/attribution/assets/SVG/DO_Logo_horizontal_blue.svg" (403) - "https://opensource.nyc3.cdn.digitaloceanspaces.com/attribution/assets/SVG/DO_Logo_horizontal_blue.svg""
+
+## Redirected Links (Update Recommended)
+https://img.shields.io/github/release/freecad/freecad.svg (200) - "![Release" → https://img.shields.io/github/v/release/freecad/freecad.svg
+https://github.com/FreeCAD/FreeCAD/releases/latest (200) - "latest releases page" → https://github.com/FreeCAD/FreeCAD/releases/tag/1.0.2
+https://www.reddit.com/r/FreeCAD (200) - "Reddit" → https://www.reddit.com/r/FreeCAD/
+https://github.com/FreeCAD/FreeCAD/issues/new/choose (200) - "Reporting Issues and Requesting Features" → https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2FFreeCAD%2FFreeCAD%2Fissues%2Fnew%2Fchoose
+https://www.kipro-pcb.com/" (200) - "https://www.kipro-pcb.com/"" → https://www.kipro-pcb.com/
+
