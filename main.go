@@ -46,7 +46,8 @@ func main() {
 		fmt.Println("Usage: gh-linkcheck [flags] <github-raw-url> [output-file]")
 		fmt.Println("\nFlags:")
 		fmt.Println("  -skip-images    Skip checking image files (.png, .jpg, .jpeg, .gif, .svg, .webp)")
-		fmt.Println("  -skip-403       Don't report 403 Forbidden errors in output")
+		fmt.Println("  -skip-403       Skip showing 403 errors on screen (they're never written to report)")
+		fmt.Println("\nNote: 403 Forbidden errors are always excluded from the output file but shown on screen.")
 		fmt.Println("\nExamples:")
 		fmt.Println("  gh-linkcheck https://raw.githubusercontent.com/user/repo/main/README.md")
 		fmt.Println("  gh-linkcheck -skip-images https://raw.githubusercontent.com/user/repo/main/README.md")
@@ -61,8 +62,10 @@ func main() {
 		outputFile = args[1]
 	}
 
-	// Convert GitHub blob URL to raw URL if needed
+	// Store the original URL for the output file
 	originalURL := readmeURL
+
+	// Convert GitHub blob URL to raw URL if needed
 	readmeURL = convertGitHubURL(readmeURL)
 	if readmeURL != originalURL {
 		fmt.Printf("Converted GitHub URL to raw URL: %s\n", readmeURL)
@@ -105,9 +108,13 @@ func main() {
 
 		result := checkLink(link.URL, link.Text)
 
-		// Skip 403s in output if flag is set
-		if *skip403 && result.StatusCode == 403 {
-			fmt.Printf("  ⚠️  FORBIDDEN (403): %s (skipped from report)\n", result.URL)
+		// Always skip 403s from the output file (but show on screen)
+		if result.StatusCode == 403 {
+			if *skip403 {
+				fmt.Printf("  ⚠️  FORBIDDEN (403): %s (not reported per -skip-403 flag)\n", result.URL)
+			} else {
+				fmt.Printf("  ⚠️  FORBIDDEN (403): %s (shown on screen but not in report)\n", result.URL)
+			}
 		} else if result.IsBroken {
 			entry := fmt.Sprintf("%s (%d) - \"%s\"", result.URL, result.StatusCode, result.Text)
 			brokenLinks = append(brokenLinks, entry)
@@ -129,23 +136,23 @@ func main() {
 	// Write results to file
 	hasIssues := len(brokenLinks) > 0 || len(redirectLinks) > 0
 
-	if hasIssues {
-		err := writeResults(outputFile, brokenLinks, redirectLinks)
-		if err != nil {
-			fmt.Printf("Error writing results: %v\n", err)
-			os.Exit(1)
-		}
+	// Always write results, even if no issues (to show which URL was checked)
+	err = writeResults(outputFile, brokenLinks, redirectLinks, originalURL)
+	if err != nil {
+		fmt.Printf("Error writing results: %v\n", err)
+		os.Exit(1)
+	}
 
-		if len(brokenLinks) > 0 {
-			fmt.Printf("\n❌ Found %d broken links.\n", len(brokenLinks))
-		}
-		if len(redirectLinks) > 0 {
-			fmt.Printf("⚠️  Found %d redirected links (working but should be updated).\n", len(redirectLinks))
-		}
-		fmt.Printf("Results appended to: %s\n", outputFile)
-	} else {
+	if len(brokenLinks) > 0 {
+		fmt.Printf("\n❌ Found %d broken links.\n", len(brokenLinks))
+	}
+	if len(redirectLinks) > 0 {
+		fmt.Printf("⚠️  Found %d redirected links (working but should be updated).\n", len(redirectLinks))
+	}
+	if !hasIssues {
 		fmt.Println("\n✓ No broken links or redirects found!")
 	}
+	fmt.Printf("Results appended to: %s\n", outputFile)
 }
 
 // isImageURL checks if a URL points to an image file
@@ -224,22 +231,29 @@ func extractLinks(content string) []Link {
 		}
 	}
 
-	// Extract plain URLs (not already in markdown syntax)
-	plainURLRegex := regexp.MustCompile(`(?:^|[^(])(https?://[^\s<>\[\]()]+)`)
-	plainMatches := plainURLRegex.FindAllStringSubmatch(content, -1)
-	for _, match := range plainMatches {
-		if len(match) >= 2 {
+	// Extract HTML img src and picture source attributes (without quotes)
+	imgSrcRegex := regexp.MustCompile(`(?:src|srcset)=["']([^"']+)["']`)
+	imgMatches := imgSrcRegex.FindAllStringSubmatch(content, -1)
+	for _, match := range imgMatches {
+		if len(match) == 2 {
 			url := strings.TrimSpace(match[1])
 
-			// Check if this URL is already captured as a markdown link
-			if !seen[url] {
-				links = append(links, Link{URL: url, Text: url})
-				seen[url] = true
+			// Skip anchors and mailto links
+			if strings.HasPrefix(url, "#") || strings.HasPrefix(url, "mailto:") {
+				continue
+			}
+
+			// Only check http/https links
+			if strings.HasPrefix(url, "http://") || strings.HasPrefix(url, "https://") {
+				if !seen[url] {
+					links = append(links, Link{URL: url, Text: "image:" + url})
+					seen[url] = true
+				}
 			}
 		}
 	}
 
-	// Extract HTML links <a href="url">
+	// Extract HTML links <a href="url"> (without quotes)
 	htmlLinkRegex := regexp.MustCompile(`<a\s+[^>]*href=["']([^"']+)["'][^>]*>([^<]*)</a>`)
 	htmlMatches := htmlLinkRegex.FindAllStringSubmatch(content, -1)
 	for _, match := range htmlMatches {
@@ -258,6 +272,21 @@ func extractLinks(content string) []Link {
 			// Only check http/https links
 			if strings.HasPrefix(url, "http://") || strings.HasPrefix(url, "https://") {
 				links = append(links, Link{URL: url, Text: text})
+			}
+		}
+	}
+
+	// Extract plain URLs (not already in markdown or HTML syntax)
+	plainURLRegex := regexp.MustCompile(`(?:^|[^("'])(https?://[^\s<>"'\[\]()]+)`)
+	plainMatches := plainURLRegex.FindAllStringSubmatch(content, -1)
+	for _, match := range plainMatches {
+		if len(match) >= 2 {
+			url := strings.TrimSpace(match[1])
+
+			// Check if this URL is already captured
+			if !seen[url] {
+				links = append(links, Link{URL: url, Text: url})
+				seen[url] = true
 			}
 		}
 	}
@@ -324,7 +353,7 @@ func isBroken(statusCode int) bool {
 }
 
 // writeResults appends broken links and redirects to the output file
-func writeResults(filename string, brokenLinks []string, redirectLinks []string) error {
+func writeResults(filename string, brokenLinks []string, redirectLinks []string, sourceURL string) error {
 	// Create output directory if it doesn't exist
 	dir := filepath.Dir(filename)
 	if err := os.MkdirAll(dir, 0755); err != nil {
@@ -338,9 +367,15 @@ func writeResults(filename string, brokenLinks []string, redirectLinks []string)
 	}
 	defer f.Close()
 
+	// Write URL header with "CHECKED THIS SITE:" label
+	_, err = f.WriteString(fmt.Sprintf("CHECKED THIS SITE: %s\n\n", sourceURL))
+	if err != nil {
+		return fmt.Errorf("failed to write to output file: %w", err)
+	}
+
 	// Write broken links section
 	if len(brokenLinks) > 0 {
-		_, err = f.WriteString("## Broken Links\n")
+		_, err = f.WriteString("### Broken Links\n\n")
 		if err != nil {
 			return fmt.Errorf("failed to write to output file: %w", err)
 		}
@@ -355,11 +390,16 @@ func writeResults(filename string, brokenLinks []string, redirectLinks []string)
 		if err != nil {
 			return fmt.Errorf("failed to write to output file: %w", err)
 		}
+	} else {
+		_, err = f.WriteString("### Broken Links\n\nNone found ✓\n\n")
+		if err != nil {
+			return fmt.Errorf("failed to write to output file: %w", err)
+		}
 	}
 
 	// Write redirect links section
 	if len(redirectLinks) > 0 {
-		_, err = f.WriteString("## Redirected Links (Update Recommended)\n")
+		_, err = f.WriteString("### Redirect Links (Update Recommended)\n\n")
 		if err != nil {
 			return fmt.Errorf("failed to write to output file: %w", err)
 		}
@@ -374,6 +414,17 @@ func writeResults(filename string, brokenLinks []string, redirectLinks []string)
 		if err != nil {
 			return fmt.Errorf("failed to write to output file: %w", err)
 		}
+	} else {
+		_, err = f.WriteString("### Redirect Links (Update Recommended)\n\nNone found ✓\n\n")
+		if err != nil {
+			return fmt.Errorf("failed to write to output file: %w", err)
+		}
+	}
+
+	// Add separator
+	_, err = f.WriteString("---\n\n")
+	if err != nil {
+		return fmt.Errorf("failed to write to output file: %w", err)
 	}
 
 	return nil

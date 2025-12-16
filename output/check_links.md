@@ -346,3 +346,184 @@ https://www.reddit.com/r/FreeCAD (200) - "Reddit" → https://www.reddit.com/r/F
 https://github.com/FreeCAD/FreeCAD/issues/new/choose (200) - "Reporting Issues and Requesting Features" → https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2FFreeCAD%2FFreeCAD%2Fissues%2Fnew%2Fchoose
 https://www.kipro-pcb.com/" (200) - "https://www.kipro-pcb.com/"" → https://www.kipro-pcb.com/
 
+## Broken Links
+http://schemas.syncfusion.com/maui/toolkit" (0) - "http://schemas.syncfusion.com/maui/toolkit""
+http://schemas.microsoft.com/dotnet/2021/maui" (404) - "http://schemas.microsoft.com/dotnet/2021/maui""
+http://schemas.microsoft.com/winfx/2009/xaml" (404) - "http://schemas.microsoft.com/winfx/2009/xaml""
+https://github.com/syncfusion/maui-toolkit/graphs/contributors" (404) - "https://github.com/syncfusion/maui-toolkit/graphs/contributors""
+
+## Redirected Links (Update Recommended)
+https://dot.net/maui (200) - "Install .NET MAUI" → https://dotnet.microsoft.com/en-us/apps/maui
+https://mauitoolkit.syncfusion.com (200) - "Syncfusion support team" → https://mauitoolkit.syncfusion.com/id/login?ReturnUrl=%2Fid%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3D14da53e04d2dad770eccf8471c640eee%26scope%3Dopenid%2520profile%2520customer.ai.integration.api%26response_type%3Dcode%26redirect_uri%3Dhttps%253A%252F%252Fmauitoolkit.syncfusion.com%252Fcallback%26state%3DCfDJ8JxIq9gUIf5Ju6LQ7v973jIlxXU7e03HhGmD06CrpnsK1XRswk_jKtjWoalf2NwFF5wsSTgRxZpIy9WY5E6Nog8e8zuOTeegJd2eJJjoQBMUSdVavuq6e8AsqC3xdZB0v0bbd-qPsVZHX8AFQbP59n6ygCK4vfGBwCXbwULnbpIygCzi5ZM4IS0LUNWrJ3g0X4EuNirJrkXq0JqRCMt6ThlLTog5_1nWvj33Phv8BIZ1SRi-y12g6PNsKMjYZsLYQ0fkYfqtkdIHWp1M4HyHrxY
+https://www.syncfusion.com/angular-ui-components?utm_source=nuget&utm_medium=listing&utm_campaign=maui-toolkit-nuget (200) - "Angular" → https://www.syncfusion.com/angular-components
+https://www.syncfusion.com/react-ui-components?utm_source=nuget&utm_medium=listing&utm_campaign=maui-toolkit-nuget (200) - "React" → https://www.syncfusion.com/react-components
+https://www.syncfusion.com/vue-ui-components?utm_source=nuget&utm_medium=listing&utm_campaign=maui-toolkit-nuget (200) - "Vue" → https://www.syncfusion.com/vue-components
+https://www.syncfusion.com/wpf-ui-controls?utm_source=nuget&utm_medium=listing&utm_campaign=maui-toolkit-nuget (200) - "WPF" → https://www.syncfusion.com/wpf-controls
+
+## Redirected Links (Update Recommended)
+https://docs.ipfs.io (200) - "Documentation" → https://docs.ipfs.tech/
+https://discuss.ipfs.io/ (200) - "Discussion Forums" → https://discuss.ipfs.tech/
+https://docs.ipfs.io/community/ (200) - "Community Resources" → https://docs.ipfs.tech/community/
+http://github.com/multiformats/multiformats (200) - "multiformats" → https://github.com/multiformats/multiformats
+https://github.com/ipfs/pdd (200) - "PDD" → https://github.com/ipfs-inactive/pdd
+https://cdn.rawgit.com/jbenet/contribute-ipfs-gif/master/img/contribute.gif (200) - "![contribute" → https://cdn.jsdelivr.net/gh/jbenet/contribute-ipfs-gif@master/img/contribute.gif
+
+## Broken Links
+https://pnpm.io/img/users/bit.svg" (404) - "https://pnpm.io/img/users/bit.svg""
+https://pnpm.io/img/users/discord.svg" (404) - "https://pnpm.io/img/users/discord.svg""
+https://pnpm.io/img/users/discord_light.svg" (404) - "https://pnpm.io/img/users/discord_light.svg""
+https://pnpm.io/img/users/coderabbit.svg" (404) - "https://pnpm.io/img/users/coderabbit.svg""
+https://pnpm.io/img/users/coderabbit_light.svg" (404) - "https://pnpm.io/img/users/coderabbit_light.svg""
+https://pnpm.io/img/users/workleap.svg" (404) - "https://pnpm.io/img/users/workleap.svg""
+https://pnpm.io/img/users/workleap_light.svg" (404) - "https://pnpm.io/img/users/workleap_light.svg""
+https://pnpm.io/img/users/stackblitz.svg" (404) - "https://pnpm.io/img/users/stackblitz.svg""
+https://pnpm.io/img/users/stackblitz_light.svg" (404) - "https://pnpm.io/img/users/stackblitz_light.svg""
+https://pnpm.io/img/users/vitejs.svg" (404) - "https://pnpm.io/img/users/vitejs.svg""
+https://pnpm.io/img/users/uscreen.svg" (404) - "https://pnpm.io/img/users/uscreen.svg""
+https://pnpm.io/img/users/uscreen_light.svg" (404) - "https://pnpm.io/img/users/uscreen_light.svg""
+https://pnpm.io/img/users/leniolabs.jpg" (404) - "https://pnpm.io/img/users/leniolabs.jpg""
+https://pnpm.io/img/users/depot.svg" (404) - "https://pnpm.io/img/users/depot.svg""
+https://pnpm.io/img/users/depot_light.svg" (404) - "https://pnpm.io/img/users/depot_light.svg""
+https://pnpm.io/img/users/devowlio.svg" (404) - "https://pnpm.io/img/users/devowlio.svg""
+https://pnpm.io/img/users/cerbos.svg" (404) - "https://pnpm.io/img/users/cerbos.svg""
+https://pnpm.io/img/users/cerbos_light.svg" (404) - "https://pnpm.io/img/users/cerbos_light.svg""
+https://pnpm.io/img/users/oomol.svg" (404) - "https://pnpm.io/img/users/oomol.svg""
+https://pnpm.io/img/users/oomol_light.svg" (404) - "https://pnpm.io/img/users/oomol_light.svg""
+
+## Redirected Links (Update Recommended)
+https://r.pnpm.io/tweet (200) - "tweet" → https://x.com/intent/tweet?hashtags=JavaScript&original_referer=http%3A%2F%2F127.0.0.1%3A91%2F&text=Check%20out%20pnpm!%20A%20fast%2C%20disk%20space%20efficient%20package%20manager!&tw_p=tweetbutton&url=https%3A%2F%2Fpnpm.io&via=pnpmjs
+https://r.pnpm.io/benchmarks (200) - "here" → https://pnpm.io/benchmarks
+https://i.imgur.com/qlW1eEG.png" (429) - "https://i.imgur.com/qlW1eEG.png"" → https://i.imgur.com/qlW1eEG.png%22
+https://coderabbit.ai/?utm_source=pnpm&utm_medium=readme" (200) - "https://coderabbit.ai/?utm_source=pnpm&utm_medium=readme"" → https://www.coderabbit.ai/?utm_source=pnpm&utm_medium=readme"
+https://leniolabs.com/?utm_source=pnpm&utm_medium=readme" (200) - "https://leniolabs.com/?utm_source=pnpm&utm_medium=readme"" → https://www.leniolabs.com/
+https://cerbos.dev/?utm_source=pnpm&utm_medium=readme" (200) - "https://cerbos.dev/?utm_source=pnpm&utm_medium=readme"" → https://www.cerbos.dev/?utm_source=pnpm&utm_medium=readme"
+
+## Broken Links
+https://storage.googleapis.com/tensorflow-kokoro-build-badges/ubuntu-cc.svg (403) - "![Status"
+https://storage.googleapis.com/tensorflow-kokoro-build-badges/ubuntu-gpu-py3.svg (403) - "![Status"
+https://storage.googleapis.com/tensorflow-kokoro-build-badges/ubuntu-xla.svg (403) - "![Status"
+https://storage.googleapis.com/tensorflow-kokoro-build-badges/macos-py2-cc.svg (403) - "![Status"
+https://storage.googleapis.com/tensorflow-kokoro-build-badges/windows-cpu.svg (403) - "![Status"
+https://storage.googleapis.com/tensorflow-kokoro-build-badges/windows-gpu.svg (403) - "![Status"
+https://storage.googleapis.com/tensorflow-kokoro-build-badges/android.svg (403) - "![Status"
+https://bintray.com/google/tensorflow/tensorflow/_latestVersion (410) - "Download"
+https://storage.googleapis.com/tensorflow-kokoro-build-badges/rpi01-py3.svg (403) - "![Status"
+https://storage.googleapis.com/tensorflow-kokoro-build-badges/rpi23-py3.svg (403) - "![Status"
+https://www.udacity.com/courses/all?search=TensorFlow (403) - "Udacity"
+https://www.tensorflow.org/images/tf_logo_horizontal.png" (404) - "https://www.tensorflow.org/images/tf_logo_horizontal.png""
+https://ossrank.com/shield/44 (0) - "https://ossrank.com/shield/44"
+
+## Redirected Links (Update Recommended)
+https://badge.fury.io/py/tensorflow.svg (200) - "![PyPI" → https://d25lcipzij17d.cloudfront.net/badge.svg?c=eyJhbGciOiJub25lIn0.eyJiIjp7IngiOmZhbHNlLCJ0IjoidjZlIiwibCI6InB5cGkgcGFja2FnZSIsInIiOiIyLjIwLjAifX0
+https://bestpractices.coreinfrastructure.org/projects/1486/badge (200) - "![CII Best Practices" → https://www.bestpractices.dev/projects/1486/badge
+https://api.securityscorecards.dev/projects/github.com/tensorflow/tensorflow/badge (200) - "![OpenSSF Scorecard" → https://img.shields.io/ossf-scorecard/github.com/tensorflow/tensorflow?label=openssf+scorecard&style=flat
+https://www.tensorflow.org/api_docs/python (200) - "Python" → https://www.tensorflow.org/api_docs/python/tf/all_symbols
+https://www.tensorflow.org/community/forums (200) - "mailing lists" → https://www.tensorflow.org/community/mailing-lists
+https://www.tensorflow.org/install/gpu (200) - "enable GPU support" → https://www.tensorflow.org/install/pip
+https://www.tensorflow.org/install/gpu (200) - "CUDA-enabled GPU cards" → https://www.tensorflow.org/install/pip
+https://pypi.python.org/pypi/tf-nightly (200) - "tf-nightly" → https://pypi.org/project/tf-nightly/
+https://pypi.python.org/pypi/tf-nightly-cpu (200) - "tf-nightly-cpu" → https://pypi.org/project/tf-nightly-cpu/
+https://discuss.tensorflow.org/ (200) - "TensorFlow Forum" → https://discuss.ai.google.dev/
+https://twitter.com/tensorflow (200) - "TensorFlow Twitter" → https://x.com/tensorflow
+
+## Redirected Links (Update Recommended)
+https://aka.ms/PowerToysOverview_AdvancedPaste (200) - "<img src="doc/images/icons/AdvancedPaste.png" alt="Advanced Paste icon" height="16"> Advanced Paste" → https://learn.microsoft.com/en-us/windows/powertoys/advanced-paste
+https://aka.ms/PowerToysOverview_AoT (200) - "<img src="doc/images/icons/Always%20On%20Top.png" alt="Always on Top icon" height="16"> Always on Top" → https://learn.microsoft.com/en-us/windows/powertoys/always-on-top
+https://aka.ms/PowerToysOverview_Awake (200) - "<img src="doc/images/icons/Awake.png" alt="Awake icon" height="16"> Awake" → https://learn.microsoft.com/en-us/windows/powertoys/awake
+https://aka.ms/PowerToysOverview_ColorPicker (200) - "<img src="doc/images/icons/Color%20Picker.png" alt="Color Picker icon" height="16"> Color Picker" → https://learn.microsoft.com/en-us/windows/powertoys/color-picker
+https://aka.ms/PowerToysOverview_CmdNotFound (200) - "<img src="doc/images/icons/Command%20Not%20Found.png" alt="Command Not Found icon" height="16"> Command Not Found" → https://learn.microsoft.com/en-us/windows/powertoys/cmd-not-found
+https://aka.ms/PowerToysOverview_CmdPal (200) - "<img src="doc/images/icons/Command Palette.png" alt="Command Palette icon" height="16"> Command Palette" → https://learn.microsoft.com/en-us/windows/powertoys/command-palette/overview
+https://aka.ms/PowerToysOverview_CropAndLock (200) - "<img src="doc/images/icons/Crop%20And%20Lock.png" alt="Crop and Lock icon" height="16"> Crop And Lock" → https://learn.microsoft.com/en-us/windows/powertoys/crop-and-lock
+https://aka.ms/PowerToysOverview_EnvironmentVariables (200) - "<img src="doc/images/icons/Environment%20Manager.png" alt="Environment Variables icon" height="16"> Environment Variables" → https://learn.microsoft.com/en-us/windows/powertoys/environment-variables
+https://aka.ms/PowerToysOverview_FancyZones (200) - "<img src="doc/images/icons/FancyZones.png" alt="FancyZones icon" height="16"> FancyZones" → https://learn.microsoft.com/en-us/windows/powertoys/fancyzones
+https://aka.ms/PowerToysOverview_FileExplorerAddOns (200) - "<img src="doc/images/icons/File%20Explorer%20Preview.png" alt="File Explorer Add-ons icon" height="16"> File Explorer Add-ons" → https://learn.microsoft.com/en-us/windows/powertoys/file-explorer
+https://aka.ms/PowerToysOverview_FileLocksmith (200) - "<img src="doc/images/icons/File%20Locksmith.png" alt="File Locksmith icon" height="16"> File Locksmith" → https://learn.microsoft.com/en-us/windows/powertoys/file-locksmith
+https://aka.ms/PowerToysOverview_HostsFileEditor (200) - "<img src="doc/images/icons/Host%20File%20Editor.png" alt="Hosts File Editor icon" height="16"> Hosts File Editor" → https://learn.microsoft.com/en-us/windows/powertoys/hosts-file-editor
+https://aka.ms/PowerToysOverview_ImageResizer (200) - "<img src="doc/images/icons/Image%20Resizer.png" alt="Image Resizer icon" height="16"> Image Resizer" → https://learn.microsoft.com/en-us/windows/powertoys/image-resizer
+https://aka.ms/PowerToysOverview_KeyboardManager (200) - "<img src="doc/images/icons/Keyboard%20Manager.png" alt="Keyboard Manager icon" height="16"> Keyboard Manager" → https://learn.microsoft.com/en-us/windows/powertoys/keyboard-manager
+https://aka.ms/PowerToysOverview_LightSwitch (200) - "<img src="doc/images/icons/Light Switch.png" alt="Light Switch icon" height="16"> Light Switch" → https://learn.microsoft.com/en-us/windows/powertoys/light-switch
+https://aka.ms/PowerToysOverview_MouseUtilities (200) - "<img src="doc/images/icons/Find My Mouse.png" alt="Mouse Utilities icon" height="16"> Mouse Utilities" → https://learn.microsoft.com/en-us/windows/powertoys/mouse-utilities
+https://aka.ms/PowerToysOverview_MouseWithoutBorders (200) - "<img src="doc/images/icons/MouseWithoutBorders.png" alt="Mouse Without Borders icon" height="16"> Mouse Without Borders" → https://learn.microsoft.com/en-us/windows/powertoys/mouse-without-borders
+https://aka.ms/PowerToysOverview_NewPlus (200) - "<img src="doc/images/icons/NewPlus.png" alt="New+ icon" height="16"> New+" → https://learn.microsoft.com/en-us/windows/powertoys/newplus
+https://aka.ms/PowerToysOverview_Peek (200) - "<img src="doc/images/icons/Peek.png" alt="Peek icon" height="16"> Peek" → https://learn.microsoft.com/en-us/windows/powertoys/peek
+https://aka.ms/PowerToysOverview_PowerRename (200) - "<img src="doc/images/icons/PowerRename.png" alt="PowerRename icon" height="16"> PowerRename" → https://learn.microsoft.com/en-us/windows/powertoys/powerrename
+https://aka.ms/PowerToysOverview_PowerToysRun (200) - "<img src="doc/images/icons/PowerToys%20Run.png" alt="PowerToys Run icon" height="16"> PowerToys Run" → https://learn.microsoft.com/en-us/windows/powertoys/run
+https://aka.ms/PowerToysOverview_QuickAccent (200) - "<img src="doc/images/icons/PowerAccent.png" alt="Quick Accent icon" height="16"> Quick Accent" → https://learn.microsoft.com/en-us/windows/powertoys/quick-accent
+https://aka.ms/PowerToysOverview_RegistryPreview (200) - "<img src="doc/images/icons/Registry%20Preview.png" alt="Registry Preview icon" height="16"> Registry Preview" → https://learn.microsoft.com/en-us/windows/powertoys/registry-preview
+https://aka.ms/PowerToysOverview_ScreenRuler (200) - "<img src="doc/images/icons/MeasureTool.png" alt="Screen Ruler icon" height="16"> Screen Ruler" → https://learn.microsoft.com/en-us/windows/powertoys/screen-ruler
+https://aka.ms/PowerToysOverview_ShortcutGuide (200) - "<img src="doc/images/icons/Shortcut%20Guide.png" alt="Shortcut Guide icon" height="16"> Shortcut Guide" → https://learn.microsoft.com/en-us/windows/powertoys/shortcut-guide
+https://aka.ms/PowerToysOverview_TextExtractor (200) - "<img src="doc/images/icons/PowerOCR.png" alt="Text Extractor icon" height="16"> Text Extractor" → https://learn.microsoft.com/en-us/windows/powertoys/text-extractor
+https://aka.ms/PowerToysOverview_Workspaces (200) - "<img src="doc/images/icons/Workspaces.png" alt="Workspaces icon" height="16"> Workspaces" → https://learn.microsoft.com/en-us/windows/powertoys/workspaces
+https://aka.ms/PowerToysOverview_ZoomIt (200) - "<img src="doc/images/icons/ZoomIt.png" alt="ZoomIt icon" height="16"> ZoomIt" → https://learn.microsoft.com/en-us/windows/powertoys/zoomit
+https://learn.microsoft.com/windows/powertoys/install (200) - "installation docs" → https://learn.microsoft.com/en-us/windows/powertoys/install
+https://aka.ms/powertoys-releaseblog (200) - "Windows Command Line blog" → https://devblogs.microsoft.com/commandline/powertoys-0-96-is-here-endpoints-for-advanced-paste-metadata-support-for-powerrename-and-more/
+https://learn.microsoft.com/windows/powertoys/advanced-paste (200) - "Advanced Paste documentation" → https://learn.microsoft.com/en-us/windows/powertoys/advanced-paste
+https://learn.microsoft.com/windows/powertoys/peek (200) - "Peek documentation" → https://learn.microsoft.com/en-us/windows/powertoys/peek
+https://aka.ms/powertoys-data-and-privacy-documentation (200) - "PowerToys Data and Privacy documentation" → https://github.com/microsoft/PowerToys/blob/main/DATA_AND_PRIVACY.md
+https://aka.ms/powertoys-docs" (200) - "https://aka.ms/powertoys-docs"" → https://www.bing.com?ref=aka&shorturl=powertoys-docs"
+https://aka.ms/powertoys-releaseblog" (200) - "https://aka.ms/powertoys-releaseblog"" → https://www.bing.com?ref=aka&shorturl=powertoys-releaseblog"
+https://github.com/microsoft/PowerToys/releases/download/v0.96.1/PowerToysUserSetup-0.96.1-x64.exe (200) - "https://github.com/microsoft/PowerToys/releases/download/v0.96.1/PowerToysUserSetup-0.96.1-x64.exe" → https://release-assets.githubusercontent.com/github-production-release-asset/184456251/7e1a5d2a-4186-48c5-a22c-d47c885c8135?sp=r&sv=2018-11-09&sr=b&spr=https&se=2025-12-16T07%3A18%3A13Z&rscd=attachment%3B+filename%3DPowerToysUserSetup-0.96.1-x64.exe&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2025-12-16T06%3A18%3A11Z&ske=2025-12-16T07%3A18%3A13Z&sks=b&skv=2018-11-09&sig=8ls11TrSbr4jICvufbrdks7dBDMuP8HmmL3UvbS%2BYTQ%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc2NTg3MDcxMiwibmJmIjoxNzY1ODY3MTEyLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.Uuu5x8f5BH7HidYxNc2ltlE1Qcw40K3tfEcdEARc5vs&response-content-disposition=attachment%3B%20filename%3DPowerToysUserSetup-0.96.1-x64.exe&response-content-type=application%2Foctet-stream
+https://github.com/microsoft/PowerToys/releases/download/v0.96.1/PowerToysUserSetup-0.96.1-arm64.exe (200) - "https://github.com/microsoft/PowerToys/releases/download/v0.96.1/PowerToysUserSetup-0.96.1-arm64.exe" → https://release-assets.githubusercontent.com/github-production-release-asset/184456251/4bf30420-b1f1-4dc8-ae06-ec6d3449ccc4?sp=r&sv=2018-11-09&sr=b&spr=https&se=2025-12-16T07%3A27%3A22Z&rscd=attachment%3B+filename%3DPowerToysUserSetup-0.96.1-arm64.exe&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2025-12-16T06%3A26%3A27Z&ske=2025-12-16T07%3A27%3A22Z&sks=b&skv=2018-11-09&sig=ToulsnB34TB%2B3S%2FGZt9m%2FQPtZ0luGjYHYWZ%2FHgl9%2Blg%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc2NTg3MDcxNCwibmJmIjoxNzY1ODY3MTE0LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.z1X6Pod0V8UsoQkYyTxYqeOrqt9hwW_OCjNdODFV-pw&response-content-disposition=attachment%3B%20filename%3DPowerToysUserSetup-0.96.1-arm64.exe&response-content-type=application%2Foctet-stream
+https://github.com/microsoft/PowerToys/releases/download/v0.96.1/PowerToysSetup-0.96.1-x64.exe (200) - "https://github.com/microsoft/PowerToys/releases/download/v0.96.1/PowerToysSetup-0.96.1-x64.exe" → https://release-assets.githubusercontent.com/github-production-release-asset/184456251/c2a59bf9-748f-42f7-a40f-5b24c4f58f70?sp=r&sv=2018-11-09&sr=b&spr=https&se=2025-12-16T07%3A28%3A11Z&rscd=attachment%3B+filename%3DPowerToysSetup-0.96.1-x64.exe&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2025-12-16T06%3A27%3A53Z&ske=2025-12-16T07%3A28%3A11Z&sks=b&skv=2018-11-09&sig=2Ft9oQ3Jb2HNHtPq%2F3YG5%2BUuAPsQRgfeaOVg5WGEZNU%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc2NTg3MDcxNiwibmJmIjoxNzY1ODY3MTE2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.jqc2v1KotPAOsEVLanUGql8Z8v5p15X_jZpKSJQigVQ&response-content-disposition=attachment%3B%20filename%3DPowerToysSetup-0.96.1-x64.exe&response-content-type=application%2Foctet-stream
+https://github.com/microsoft/PowerToys/releases/download/v0.96.1/PowerToysSetup-0.96.1-arm64.exe (200) - "https://github.com/microsoft/PowerToys/releases/download/v0.96.1/PowerToysSetup-0.96.1-arm64.exe" → https://release-assets.githubusercontent.com/github-production-release-asset/184456251/08d4988a-df20-4347-a3a7-7727027e47f7?sp=r&sv=2018-11-09&sr=b&spr=https&se=2025-12-16T07%3A28%3A18Z&rscd=attachment%3B+filename%3DPowerToysSetup-0.96.1-arm64.exe&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2025-12-16T06%3A28%3A09Z&ske=2025-12-16T07%3A28%3A18Z&sks=b&skv=2018-11-09&sig=1YGQ%2B8hRQGY5OOfYdScwJpcHjzJcwHsb047Y6DhHCTA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc2NTg3MDcxOSwibmJmIjoxNzY1ODY3MTE5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.gO_p3y3Dsf4HuzJ-kIKp09rgpAnG-mVxDi-RzkJRHQk&response-content-disposition=attachment%3B%20filename%3DPowerToysSetup-0.96.1-arm64.exe&response-content-type=application%2Foctet-stream
+https://aka.ms/getPowertoys" (200) - "https://aka.ms/getPowertoys"" → https://www.bing.com?ref=aka&shorturl=getPowertoys"
+https://cla.opensource.microsoft.com (200) - "https://cla.opensource.microsoft.com" → https://opensource.microsoft.com/cla/
+https://aka.ms/installPowerToys (200) - "https://aka.ms/installPowerToys" → https://github.com/microsoft/PowerToys/releases/tag/v0.96.1
+https://aka.ms/getPowertoys (200) - "https://aka.ms/getPowertoys" → https://apps.microsoft.com/detail/xp89dcgq3k6vld?hl=en-US&gl=US
+http://go.microsoft.com/fwlink/?LinkId=521839 (200) - "http://go.microsoft.com/fwlink/?LinkId=521839" → https://www.microsoft.com/en-us/privacy/privacystatement
+https://github.com/microsoft/PowerToys/issues/new?assignees=&labels=&template=translation_issue.md&title= (200) - "https://github.com/microsoft/PowerToys/issues/new?assignees=&labels=&template=translation_issue.md&title=" → https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fmicrosoft%2FPowerToys%2Fissues%2Fnew%3Fassignees%3D%26labels%3D%26template%3Dtranslation_issue.md%26title%3D
+https://aka.ms/powertoys-docs (200) - "https://aka.ms/powertoys-docs" → https://learn.microsoft.com/en-us/windows/powertoys/?WT.mc_id=twitter-0000-docsmsft
+https://aka.ms/powertoys-docs (200) - "Documentation" → https://learn.microsoft.com/en-us/windows/powertoys/?WT.mc_id=twitter-0000-docsmsft
+https://aka.ms/powertoys-releaseblog (200) - "Blog" → https://devblogs.microsoft.com/commandline/powertoys-0-96-is-here-endpoints-for-advanced-paste-metadata-support-for-powerrename-and-more/
+
+## Broken Links
+https://github.com/user-attachments/assets/5d852a9b-290a-44b7-8c6a-9f75e51f1713" (404) - "https://github.com/user-attachments/assets/5d852a9b-290a-44b7-8c6a-9f75e51f1713""
+https://github.com/user-attachments/assets/dd638592-fb74-4e22-8c55-49dfc4d0e462" (404) - "https://github.com/user-attachments/assets/dd638592-fb74-4e22-8c55-49dfc4d0e462""
+https://www.npmjs.com/package/@copilotkit/react-core" (403) - "https://www.npmjs.com/package/@copilotkit/react-core""
+https://github.com/copilotkit/copilotkit/blob/main/LICENSE" (404) - "https://github.com/copilotkit/copilotkit/blob/main/LICENSE""
+https://www.producthunt.com/posts/copilotkit" (403) - "https://www.producthunt.com/posts/copilotkit""
+https://github.com/user-attachments/assets/bf399131-2a92-49f8-8748-38ed72353f9c" (404) - "https://github.com/user-attachments/assets/bf399131-2a92-49f8-8748-38ed72353f9c""
+https://github.com/user-attachments/assets/4dbe1e74-8b46-4798-a658-f79ee5a66189" (404) - "https://github.com/user-attachments/assets/4dbe1e74-8b46-4798-a658-f79ee5a66189""
+https://www.copilotkit.ai/examples/form-filling-copilot" (500) - "https://www.copilotkit.ai/examples/form-filling-copilot""
+https://github.com/user-attachments/assets/90c42b54-8931-45ad-9c0b-53f7f67453a1" (404) - "https://github.com/user-attachments/assets/90c42b54-8931-45ad-9c0b-53f7f67453a1""
+https://www.copilotkit.ai/examples/state-machine-copilot" (500) - "https://www.copilotkit.ai/examples/state-machine-copilot""
+https://github.com/user-attachments/assets/609c62eb-76af-4866-a353-5e3545470ec3" (404) - "https://github.com/user-attachments/assets/609c62eb-76af-4866-a353-5e3545470ec3""
+https://www.copilotkit.ai/examples/chat-with-your-data" (500) - "https://www.copilotkit.ai/examples/chat-with-your-data""
+https://github.com/user-attachments/assets/c614ac4e-d2b3-4514-9ef1-fdba04c0a082" (404) - "https://github.com/user-attachments/assets/c614ac4e-d2b3-4514-9ef1-fdba04c0a082""
+https://github.com/ag-ui-protocol/ag-ui" (404) - "https://github.com/ag-ui-protocol/ag-ui""
+
+## Redirected Links (Update Recommended)
+https://go.copilotkit.ai/useagent-docs (200) - "useAgent docs" → https://docs.copilotkit.ai/direct-to-llm/guides/use-agent-hook
+https://discord.gg/6dffbvGU3D (200) - "Join our Discord" → https://discord.com/invite/6dffbvGU3D
+https://go.copilotkit.ai/v150-whats-new" (200) - "https://go.copilotkit.ai/v150-whats-new"" → https://go.copilotkit.ai/v150-whats-new%22
+https://go.copilotkit.ai/copilotkit-docs" (200) - "https://go.copilotkit.ai/copilotkit-docs"" → https://go.copilotkit.ai/copilotkit-docs%22
+https://discord.gg/6dffbvGU3D" (200) - "https://discord.gg/6dffbvGU3D"" → https://discord.com
+https://cloud.copilotkit.ai?ref=github_readme" (200) - "https://cloud.copilotkit.ai?ref=github_readme"" → https://cloud.copilotkit.ai/sign-in?redirect_url=https%3A%2F%2Fcloud.copilotkit.ai%2F%3Fref%3Dgithub_readme%2522
+https://discord.gg/6dffbvGU3D?ref=github_readme" (200) - "https://discord.gg/6dffbvGU3D?ref=github_readme"" → https://discord.com/invite/6dffbvGU3D?ref=github_readme%22
+https://docs.copilotkit.ai/#get-started-now?ref=github_readme" (200) - "https://docs.copilotkit.ai/#get-started-now?ref=github_readme"" → https://docs.copilotkit.ai/#get-started-now?ref=github_readme%22
+https://github.com/user-attachments/assets/46b7d161-a988-4453-9ca9-c0eca4c33da6 (200) - "https://github.com/user-attachments/assets/46b7d161-a988-4453-9ca9-c0eca4c33da6" → https://github-production-user-asset-6210df.s3.amazonaws.com/66887028/524846663-46b7d161-a988-4453-9ca9-c0eca4c33da6.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20251216%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20251216T065019Z&X-Amz-Expires=300&X-Amz-Signature=de4b3cb534411be9327784459c6b69c23d88ad8e676fff9c385ca1cdf03a912c&X-Amz-SignedHeaders=host
+https://www.linkedin.com/company/copilotkit/" (200) - "https://www.linkedin.com/company/copilotkit/"" → https://www.linkedin.com/uas/login?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fcopilotkit%2F%2522
+https://x.com/copilotkit" (200) - "https://x.com/copilotkit"" → https://x.com/copilotkit%22
+https://cloud.copilotkit.ai?ref=github_readme (200) - "Try Copilot Cloud →" → https://cloud.copilotkit.ai/sign-in?redirect_url=https%3A%2F%2Fcloud.copilotkit.ai%2F%3Fref%3Dgithub_readme
+https://discord.gg/6dffbvGU3D?ref=github_readme (200) - "Join our Discord →" → https://discord.com/invite/6dffbvGU3D?ref=github_readme
+https://discord.gg/6dffbvGU3D?ref=github_readme (200) - "Join our Discord →" → https://discord.com/invite/6dffbvGU3D?ref=github_readme
+https://cloud.copilotkit.ai?ref=github_readme (200) - "Try Copilot Cloud →" → https://cloud.copilotkit.ai/sign-in?redirect_url=https%3A%2F%2Fcloud.copilotkit.ai%2F%3Fref%3Dgithub_readme
+
+## Broken Links
+https://github.com/computerscienceiscool/llm-runtime/discussions (404) - "Community discussions"
+
+## Redirected Links (Update Recommended)
+https://github.com/computerscienceiscool/llm-runtime.git (200) - "https://github.com/computerscienceiscool/llm-runtime.git" → https://github.com/computerscienceiscool/llm-runtime
+
+CHECKED THIS SITE: https://github.com/computerscienceiscool/llm-runtime/blob/v1-simplification/README.md
+
+### Broken Links
+
+https://github.com/computerscienceiscool/llm-runtime/discussions (404) - "Community discussions"
+
+### Redirect Links (Update Recommended)
+
+https://github.com/computerscienceiscool/llm-runtime.git (200) - "https://github.com/computerscienceiscool/llm-runtime.git" → https://github.com/computerscienceiscool/llm-runtime
+
+---
+
