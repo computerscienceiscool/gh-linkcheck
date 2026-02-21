@@ -35,25 +35,25 @@ Requires Go 1.22 or later. No external dependencies.
 ### Basic usage (default output to `output/check_links.md`):
 
 ```bash
-gh-linkcheck https://raw.githubusercontent.com/user/repo/main/README.md
+gh-linkcheck https://raw.githubusercontent.com/golang/go/master/README.md
 ```
 
 ### Custom output file:
 
 ```bash
-gh-linkcheck https://raw.githubusercontent.com/user/repo/main/README.md output/custom.md
+gh-linkcheck https://raw.githubusercontent.com/golang/go/master/README.md output/custom.md
 ```
 
 ### Skip image links:
 
 ```bash
-gh-linkcheck -skip-images https://raw.githubusercontent.com/user/repo/main/README.md
+gh-linkcheck -skip-images https://raw.githubusercontent.com/golang/go/master/README.md
 ```
 
 ### Hide 403 errors from screen output:
 
 ```bash
-gh-linkcheck -skip-403 https://raw.githubusercontent.com/user/repo/main/README.md
+gh-linkcheck -skip-403 https://raw.githubusercontent.com/golang/go/master/README.md
 ```
 
 ### Check multiple READMEs (results accumulate):
@@ -75,17 +75,17 @@ gh-linkcheck https://raw.githubusercontent.com/angular/angular/main/README.md
 
 Broken links are appended to the output file in the following format:
 
-```markdown
-CHECKED THIS SITE: https://github.com/user/repo
+```
+CHECKED THIS SITE: <source-url>
 
 ### Broken Links
 
-https://example.com/broken-page (404) - "Click here for docs"
-https://another-broken.com/page (500) - "API Reference"
+<url> (404) - "Click here for docs"
+<url> (500) - "API Reference"
 
 ### Redirect Links (Update Recommended)
 
-https://old-url.com (301) - "Old Link" → https://new-url.com
+<original-url> (301) - "Old Link" → <new-url>
 
 ---
 ```
