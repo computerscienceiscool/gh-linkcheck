@@ -32,7 +32,7 @@ Requires Go 1.22 or later. No external dependencies.
 
 ## Usage
 
-### Basic usage (default output to `output/check_links.md`):
+### Basic usage (output auto-named from repo, e.g. `output/golang-go.md`):
 
 ```bash
 gh-linkcheck https://raw.githubusercontent.com/golang/go/master/README.md
@@ -125,7 +125,7 @@ Trivial redirects (http->https, trailing slash) are silently ignored.
 ## Notes
 
 - The tool only checks **public** repositories (no authentication required)
-- Results are **appended** to the output file (not overwritten) — delete the output file for a fresh start
+- Each URL gets its own output file (e.g. `output/golang-go.md`), overwritten on each run
 - The output directory is created automatically if it doesn't exist
 - Zero external dependencies — uses only Go standard library
 

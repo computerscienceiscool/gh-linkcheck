@@ -57,9 +57,11 @@ func main() {
 	}
 
 	readmeURL := args[0]
-	outputFile := defaultOutput
+	var outputFile string
 	if len(args) > 1 {
 		outputFile = args[1]
+	} else {
+		outputFile = generateOutputFilename(readmeURL)
 	}
 
 	// Store the original URL for the output file
@@ -152,7 +154,7 @@ func main() {
 	if !hasIssues {
 		fmt.Println("\n✓ No broken links or redirects found!")
 	}
-	fmt.Printf("Results appended to: %s\n", outputFile)
+	fmt.Printf("Results written to: %s\n", outputFile)
 }
 
 // isImageURL checks if a URL points to an image file
@@ -165,6 +167,28 @@ func isImageURL(url string) bool {
 		}
 	}
 	return false
+}
+
+// generateOutputFilename creates an output filename from the URL (e.g. "output/golang-go.md")
+func generateOutputFilename(url string) string {
+	// Try to extract owner/repo from GitHub URLs
+	// Patterns: github.com/owner/repo/... or raw.githubusercontent.com/owner/repo/...
+	for _, host := range []string{"raw.githubusercontent.com/", "github.com/"} {
+		idx := strings.Index(url, host)
+		if idx >= 0 {
+			path := url[idx+len(host):]
+			parts := strings.SplitN(path, "/", 3)
+			if len(parts) >= 2 {
+				return filepath.Join("output", parts[0]+"-"+parts[1]+".md")
+			}
+		}
+	}
+	// Fallback: use hostname
+	cleaned := strings.TrimPrefix(url, "https://")
+	cleaned = strings.TrimPrefix(cleaned, "http://")
+	host := strings.SplitN(cleaned, "/", 2)[0]
+	host = strings.ReplaceAll(host, ":", "-")
+	return filepath.Join("output", host+".md")
 }
 
 // convertGitHubURL converts GitHub blob URLs to raw URLs
@@ -367,7 +391,7 @@ func isBroken(statusCode int) bool {
 	return brokenCodes[statusCode]
 }
 
-// writeResults appends broken links and redirects to the output file
+// writeResults writes broken links and redirects to the output file
 func writeResults(filename string, brokenLinks []string, redirectLinks []string, sourceURL string) error {
 	// Create output directory if it doesn't exist
 	dir := filepath.Dir(filename)
@@ -375,8 +399,8 @@ func writeResults(filename string, brokenLinks []string, redirectLinks []string,
 		return fmt.Errorf("failed to create output directory: %w", err)
 	}
 
-	// Open file in append mode
-	f, err := os.OpenFile(filename, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	// Overwrite file with fresh results
+	f, err := os.OpenFile(filename, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0644)
 	if err != nil {
 		return fmt.Errorf("failed to open output file: %w", err)
 	}
