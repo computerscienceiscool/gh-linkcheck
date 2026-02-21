@@ -35,7 +35,7 @@ type LinkResult struct {
 
 var (
 	skipImages = flag.Bool("skip-images", false, "Skip checking image files (.png, .jpg, .jpeg, .gif, .svg, .webp)")
-	skip403    = flag.Bool("skip-403", false, "Don't report 403 Forbidden errors in output file")
+	skip403    = flag.Bool("skip-403", false, "Don't show 403 Forbidden errors on screen (never written to report)")
 )
 
 func main() {
@@ -46,7 +46,7 @@ func main() {
 		fmt.Println("Usage: gh-linkcheck [flags] <github-raw-url> [output-file]")
 		fmt.Println("\nFlags:")
 		fmt.Println("  -skip-images    Skip checking image files (.png, .jpg, .jpeg, .gif, .svg, .webp)")
-		fmt.Println("  -skip-403       Skip showing 403 errors on screen (they're never written to report)")
+		fmt.Println("  -skip-403       Don't show 403 Forbidden errors on screen (never written to report)")
 		fmt.Println("\nNote: 403 Forbidden errors are always excluded from the output file but shown on screen.")
 		fmt.Println("\nExamples:")
 		fmt.Println("  gh-linkcheck https://raw.githubusercontent.com/user/repo/main/README.md")
@@ -245,10 +245,8 @@ func extractLinks(content string) []Link {
 
 			// Only check http/https links
 			if strings.HasPrefix(url, "http://") || strings.HasPrefix(url, "https://") {
-				if !seen[url] {
-					links = append(links, Link{URL: url, Text: "image:" + url})
-					seen[url] = true
-				}
+				links = append(links, Link{URL: url, Text: "image:" + url})
+				seen[url] = true
 			}
 		}
 	}
@@ -283,7 +281,7 @@ func extractLinks(content string) []Link {
 		if len(match) >= 2 {
 			url := strings.TrimSpace(match[1])
 
-			// Check if this URL is already captured
+			// Skip URLs already captured by other patterns
 			if !seen[url] {
 				links = append(links, Link{URL: url, Text: url})
 				seen[url] = true
@@ -323,9 +321,9 @@ func checkLink(url string, text string) LinkResult {
 
 	result.StatusCode = resp.StatusCode
 
-	// Check if we were redirected
+	// Check if we were redirected (ignore trivial redirects like http->https)
 	finalURL := resp.Request.URL.String()
-	if finalURL != url {
+	if finalURL != url && !isTrivialRedirect(url, finalURL) {
 		result.IsRedirect = true
 		result.RedirectURL = finalURL
 	}
@@ -336,11 +334,28 @@ func checkLink(url string, text string) LinkResult {
 	return result
 }
 
+// isTrivialRedirect checks if a redirect is just a minor URL normalization
+func isTrivialRedirect(originalURL, finalURL string) bool {
+	// http -> https upgrade
+	if strings.Replace(originalURL, "http://", "https://", 1) == finalURL {
+		return true
+	}
+	// Trailing slash added or removed
+	if strings.TrimRight(originalURL, "/") == strings.TrimRight(finalURL, "/") {
+		return true
+	}
+	// Both combined: http->https + trailing slash
+	upgraded := strings.Replace(originalURL, "http://", "https://", 1)
+	if strings.TrimRight(upgraded, "/") == strings.TrimRight(finalURL, "/") {
+		return true
+	}
+	return false
+}
+
 // isBroken determines if a status code indicates a broken link
 func isBroken(statusCode int) bool {
 	// Consider these status codes as broken
 	brokenCodes := map[int]bool{
-		403: true, // Forbidden
 		404: true, // Not Found
 		410: true, // Gone
 		500: true, // Internal Server Error

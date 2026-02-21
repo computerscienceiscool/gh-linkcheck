@@ -1,3 +1,3 @@
-module github.com/yourusername/gh-linkcheck
+module github.com/computerscienceiscool/gh-linkcheck
 
 go 1.22.2
